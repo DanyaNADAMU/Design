@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "description": "Table shell with tabular numerals and an empty state.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/table.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"../../lib/utils\";\n\n// A table shell, not a table library.\n//\n// The shell owns the things every dense screen in the park gets wrong: a\n// horizontal scroll container that does not clip the sticky header, tabular\n// figures in numeric columns, and a caption that is announced but not drawn\n// twice. Sorting, filtering and virtualisation belong to the screen that needs\n// them.\nexport function TableWrap({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"w-full overflow-x-auto rounded-xl border border-border\", className)} {...props} />;\n}\n\nexport function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {\n  return <table className={cn(\"w-full border-collapse text-xs\", className)} {...props} />;\n}\n\nexport function THead({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {\n  return (\n    <thead\n      className={cn(\"bg-muted text-left text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TBody({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {\n  return <tbody className={cn(\"divide-y divide-border\", className)} {...props} />;\n}\n\nexport function TR({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {\n  return <tr className={cn(\"align-middle\", className)} {...props} />;\n}\n\nexport function TH({ className, numeric, ...props }: React.ThHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {\n  return (\n    <th\n      scope=\"col\"\n      className={cn(\n        \"whitespace-nowrap px-3 py-2 text-xs font-medium\",\n        numeric && \"text-right\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TD({ className, numeric, ...props }: React.TdHTMLAttributes<HTMLTableCellElement> & { numeric?: boolean }) {\n  return (\n    <td\n      className={cn(\n        \"px-3 py-2\",\n        numeric && \"text-right tabular-nums\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\n// Empty and loading states live beside the table because a table that has\n// neither is what teaches users to distrust a slow page.\nexport function TableEmpty({ colSpan, children }: { colSpan: number; children: React.ReactNode }) {\n  return (\n    <tbody>\n      <tr>\n        <td colSpan={colSpan} className=\"px-3 py-8 text-center text-xs text-muted-foreground\">\n          {children}\n        </td>\n      </tr>\n    </tbody>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "description": "Status chip with an optional dot, so colour is never the only signal.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/badge.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../../lib/utils\";\n\n// A badge states a fact about a row: healthy, degraded, expired. It is not a\n// button and never has a hover state, so it cannot be mistaken for one.\n//\n// The dot variant exists because colour alone is not a signal: a status that\n// only differs by hue is invisible to a colour-blind reader and in a screenshot\n// printed in black and white.\nconst badgeVariants = cva(\n  \"inline-flex items-center gap-1.5 rounded-md border px-1.5 py-0.5 text-xs font-medium\",\n  {\n    variants: {\n      variant: {\n        neutral: \"border-border bg-muted text-muted-foreground\",\n        success: \"border-success/40 bg-success/15 text-success\",\n        warning: \"border-warning/40 bg-warning/15 text-warning\",\n        danger: \"border-destructive/40 bg-destructive/15 text-destructive\",\n        outline: \"border-border bg-transparent text-foreground\",\n      },\n    },\n    defaultVariants: { variant: \"neutral\" },\n  },\n);\n\nexport interface BadgeProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof badgeVariants> {\n  /** Shows a status dot in addition to the colour. */\n  dot?: boolean;\n}\n\nexport function Badge({ className, variant, dot = false, children, ...props }: BadgeProps) {\n  return (\n    <span className={cn(badgeVariants({ variant }), className)} {...props}>\n      {dot && (\n        <span aria-hidden=\"true\" className=\"size-1.5 rounded-full bg-current\" />\n      )}\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

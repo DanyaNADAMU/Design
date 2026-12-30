@@ -1,0 +1,17 @@
+{
+  "name": "@nada/primitives-check",
+  "private": true,
+  "description": "Type-check surface for the design system's primitives. Not published, never imported: consumers copy the files out of src/.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.2.0",
+    "tailwind-merge": "^3.6.0",
+    "typescript": "^5.9.0"
+  }
+}

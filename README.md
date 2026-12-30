@@ -38,6 +38,21 @@ inline script that reads the saved choice and `prefers-color-scheme`. Both theme
 come from the same token names, so a component written with semantic classes
 needs no dark-specific variant.
 
+## Consumers with no build step
+
+Go templates, nginx error pages and the Authelia adapter cannot run Tailwind, so
+`tokens/tokens.css` (written for the compiler) is not enough for them. Copy the
+compiled file instead:
+
+```sh
+curl -fsS https://raw.githubusercontent.com/DanyaNADAMU/Design/<commit>/dist/app.css \
+  -o internal/app/static/app.css
+```
+
+`dist/app.css` is tokens plus the plain-class primitives, with the compiler-only
+at-rules removed. Both themes are included; the `.dark` class on `<html>` selects
+one.
+
 ## Gates
 
 ```sh

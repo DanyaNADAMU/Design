@@ -51,6 +51,19 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+  css:
+    name: css / compiled current
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: dist/ matches the sources
+        run: node scripts/build-css.mjs --check
+
   registry:
     name: registry / current
     runs-on: ubuntu-24.04

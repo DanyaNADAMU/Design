@@ -22,9 +22,11 @@ mark from `cdn.nada.mu/duck/latest/`.
 The mark is park-wide, not Utka-only. In public repositories the URL is a
 setting with a neutral fallback, never a hard-coded private domain.
 
-**Open:** the park's own name. The mark is a duck, the domain is `nada.mu`, and
-until the owner names the park, documents say "the park" and the landing says
-"nada.mu".
+**The wordmark is `nada.mu`.** The park has no invented name and is not going to
+get one to fill a landing hero: the duck mark plus the domain is the signature.
+This is a decision, not a placeholder — `BRAND_NAME` in Utka, mail display names
+and SSO tiles keep the names they already have, and a name adopted later is one
+edit here plus a mechanical rename, not a redesign.
 
 ## 2. Colour
 

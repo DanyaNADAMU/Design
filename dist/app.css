@@ -158,6 +158,64 @@
 .btn--ghost:hover { background: var(--accent); color: var(--accent-foreground); }
 .btn--destructive { background: var(--destructive); color: var(--destructive-foreground); }
 .btn--sm { height: 2rem; padding: 0 0.75rem; font-size: 0.75rem; }
+.btn--block { width: 100%; }
+
+/* --- page shell ---------------------------------------------------------- */
+
+/* A centred, single-column page: what a form or an error page is. Kept here so
+ * identity-portal, nginx error pages and the Authelia adapter cannot each invent
+ * their own vertical rhythm. */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.lang {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.meta { font-size: 0.85rem; color: var(--muted-foreground); }
+
+/* One-time secrets: monospace, selectable as a whole, never wrapped. */
+.pw {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  user-select: all;
+  word-break: break-all;
+}
+
+/* --- alert --------------------------------------------------------------- */
+
+.alert {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.85);
+  font-size: 0.875rem;
+}
+.alert--danger {
+  border-color: color-mix(in oklch, var(--destructive) 40%, transparent);
+  background: color-mix(in oklch, var(--destructive) 12%, transparent);
+  color: var(--destructive);
+}
+.alert--success {
+  border-color: color-mix(in oklch, var(--success) 40%, transparent);
+  background: color-mix(in oklch, var(--success) 12%, transparent);
+  color: var(--success);
+}
 
 /* --- field --------------------------------------------------------------- */
 

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "states",
+  "type": "registry:ui",
+  "description": "Empty state, skeleton and skeleton rows.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/states.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"../../lib/utils\";\n\n// Two states that make a screen feel finished: saying \"nothing here yet, and\n// here is what to do about it\", and saying \"something is loading\" without\n// shifting the layout when it arrives.\n\nexport interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {\n  title: string;\n  description?: string;\n  /** One action, not three: an empty state with a menu is not an empty state. */\n  action?: React.ReactNode;\n}\n\nexport function EmptyState({ title, description, action, className, ...props }: EmptyStateProps) {\n  return (\n    <div\n      className={cn(\n        \"flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border px-6 py-10 text-center\",\n        className,\n      )}\n      {...props}\n    >\n      <p className=\"text-sm font-medium text-foreground\">{title}</p>\n      {description && <p className=\"max-w-sm text-xs text-muted-foreground\">{description}</p>}\n      {action && <div className=\"pt-2\">{action}</div>}\n    </div>\n  );\n}\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\"animate-pulse rounded-md bg-muted motion-reduce:animate-none\", className)}\n      {...props}\n    />\n  );\n}\n\n/** A row of skeletons that matches a table's column count. */\nexport function SkeletonRows({ rows = 5, cols = 4 }: { rows?: number; cols?: number }) {\n  return (\n    <tbody>\n      {Array.from({ length: rows }, (_, r) => (\n        <tr key={r}>\n          {Array.from({ length: cols }, (_, c) => (\n            <td key={c} className=\"px-3 py-2\">\n              <Skeleton className={c === 0 ? \"h-3 w-32\" : \"h-3 w-16\"} />\n            </td>\n          ))}\n        </tr>\n      ))}\n    </tbody>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

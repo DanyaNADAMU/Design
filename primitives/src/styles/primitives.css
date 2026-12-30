@@ -1,0 +1,146 @@
+/* Primitives for surfaces with no build step.
+ *
+ * `utka-sub` renders HTML from a Node process, nginx error pages are static
+ * files, and the Authelia adapter is a stylesheet — none of them can run
+ * Tailwind. They still have to look like the rest of the park, so the same
+ * primitives exist here as plain classes over the same tokens.
+ *
+ * Include this file **after** tokens.css. Nothing in it may introduce a colour:
+ * every value comes from a token, which is what keeps a page nobody styles by
+ * hand from drifting.
+ */
+
+/* --- button ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) * 0.85);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+
+.btn[disabled],
+.btn[aria-busy="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn--default { background: var(--primary); color: var(--primary-foreground); }
+.btn--default:hover { background: color-mix(in oklch, var(--primary) 90%, transparent); }
+
+.btn--secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.btn--outline { background: transparent; border-color: var(--input); color: var(--foreground); }
+.btn--outline:hover { background: var(--accent); color: var(--accent-foreground); }
+.btn--ghost { background: transparent; color: var(--foreground); }
+.btn--ghost:hover { background: var(--accent); color: var(--accent-foreground); }
+.btn--destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.btn--sm { height: 2rem; padding: 0 0.75rem; font-size: 0.75rem; }
+
+/* --- field --------------------------------------------------------------- */
+
+.field { display: flex; flex-direction: column; gap: 0.375rem; }
+.field__label { font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); }
+.field__input,
+.field__select {
+  height: 2.25rem;
+  width: 100%;
+  padding: 0 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) * 0.85);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+.field__input::placeholder { color: var(--muted-foreground); }
+.field__input:focus-visible,
+.field__select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+.field__hint { font-size: 0.75rem; color: var(--muted-foreground); }
+.field__error { font-size: 0.75rem; color: var(--destructive); }
+.field__input[aria-invalid="true"] { border-color: var(--destructive); }
+
+/* --- card ---------------------------------------------------------------- */
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.4);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.card__header { padding: 1rem; border-bottom: 1px solid var(--border); }
+.card__title { margin: 0; font-size: 0.875rem; font-weight: 600; }
+.card__desc { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--muted-foreground); }
+.card__body { padding: 1rem; }
+
+/* --- badge --------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.6);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge--neutral { background: var(--muted); color: var(--muted-foreground); }
+.badge--success { border-color: color-mix(in oklch, var(--success) 40%, transparent); background: color-mix(in oklch, var(--success) 15%, transparent); color: var(--success); }
+.badge--warning { border-color: color-mix(in oklch, var(--warning) 40%, transparent); background: color-mix(in oklch, var(--warning) 15%, transparent); color: var(--warning); }
+.badge--danger { border-color: color-mix(in oklch, var(--destructive) 40%, transparent); background: color-mix(in oklch, var(--destructive) 15%, transparent); color: var(--destructive); }
+.badge__dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: currentColor; }
+
+/* --- table --------------------------------------------------------------- */
+
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.4); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.table thead { background: var(--muted); color: var(--muted-foreground); text-align: left; }
+.table th, .table td { padding: 0.5rem 0.75rem; }
+.table tbody tr + tr { border-top: 1px solid var(--border); }
+.table [data-numeric] { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* --- empty / loading ----------------------------------------------------- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: calc(var(--radius) * 1.4);
+  text-align: center;
+}
+.empty__title { margin: 0; font-size: 0.875rem; font-weight: 500; }
+.empty__desc { margin: 0; font-size: 0.75rem; color: var(--muted-foreground); max-width: 24rem; }
+
+.skeleton {
+  border-radius: calc(var(--radius) * 0.85);
+  background: var(--muted);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-pulse { 50% { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .btn { transition: none; }
+}

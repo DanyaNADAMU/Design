@@ -1,0 +1,65 @@
+name: Design gates
+
+# Mirrors the invariants the repository encodes: a palette that cannot be read is
+# a broken change, a primitive that does not compile is not a primitive, and a
+# registry that disagrees with its sources is a lie about what a consumer gets.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contrast:
+    name: tokens / contrast
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      # No install step: the checker is dependency-free on purpose, so it can
+      # run in a consumer's CI without adding a toolchain to that repository.
+      - name: WCAG contrast (light + dark)
+        run: node scripts/check-contrast.mjs
+
+  primitives:
+    name: primitives / typecheck
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: primitives
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: primitives/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      # Strict mode with noUncheckedIndexedAccess: a component that compiles only
+      # loosely is a component that fails in the consumer that enabled it.
+      - name: Type-check
+        run: npm run typecheck
+
+  registry:
+    name: registry / current
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Registry matches primitives/
+        run: node scripts/build-registry.mjs --check

@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`--scrim`**: the layer behind a modal. One value in both themes on purpose —
+  a scrim has to darken whatever it covers, so it cannot follow `--foreground`,
+  which inverts in dark mode. Found by the first consumer: the Dyatel panel had
+  been writing `bg-black/40` by hand.
 - **`tokens/tokens.css`**: the park's single source of truth for colour, radius
   and type, in the shape every Tailwind v4 consumer imports (`@theme inline` +
   `:root` + `.dark`). Semantic names only — `--primary`, never `--green-600`.

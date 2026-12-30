@@ -43,6 +43,7 @@ is deliberately **muted** — the duck's vivid green is a mark, not a button.
 | `--accent` | `oklch(0.94 0.02 150)` | `oklch(0.3 0.02 150)` | hover, selection |
 | `--border` / `--input` | `oklch(0.9 0.006 95)` | `oklch(1 0 0 / 12%)`, `/16%` | separators, field borders |
 | `--ring` | `oklch(0.55 0.1 152)` | `oklch(0.7 0.1 148)` | focus |
+| `--scrim` | `oklch(0.15 0.01 150 / 55%)` | same | behind a modal; identical in both themes because a scrim must darken |
 | `--success` | `oklch(0.52 0.13 145)` | `oklch(0.75 0.13 145)` | connected, active, healthy |
 | `--warning` | `oklch(0.62 0.13 70)` | `oklch(0.8 0.13 80)` | degraded, expiring |
 | `--destructive` | `oklch(0.55 0.19 27)` | `oklch(0.65 0.17 25)` | failed, destructive action |

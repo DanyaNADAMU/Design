@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hand. `--check` fails when the registry disagrees with its sources.
 - **`primitives/` type-check surface** (`package.json` + strict `tsconfig.json`)
   and two more CI jobs: `primitives / typecheck` and `registry / current`.
+- **`dist/` — compiled CSS for consumers with no build step** (`scripts/build-css.mjs`):
+  `tokens.css` (variables only), `primitives.css` and `app.css` (both, one file
+  to embed in a Go binary). The Tailwind-only `@theme` and `@custom-variant`
+  at-rules are stripped, because a browser understands neither and a Go template
+  loading the source file would get nothing but the `:root` variables.
+  `--check` fails when `dist/` is stale.
 - **`--scrim`**: the layer behind a modal. One value in both themes on purpose —
   a scrim has to darken whatever it covers, so it cannot follow `--foreground`,
   which inverts in dark mode. Found by the first consumer: the Dyatel panel had

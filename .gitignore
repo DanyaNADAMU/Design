@@ -5,6 +5,9 @@ Thumbs.db
 # Build artifacts & dependencies
 node_modules/
 dist/
+# ...except the compiled CSS, which consumers fetch by URL:
+!/dist/
+!/dist/*.css
 build/
 target/
 *.pyc
